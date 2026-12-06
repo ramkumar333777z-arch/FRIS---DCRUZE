@@ -7,6 +7,7 @@ import { defineConfig } from "vite";
 // The dev server proxies /api to the FastAPI process, so the browser makes
 // same-origin requests in development and no CORS preflight is involved.
 export default defineConfig({
+  base: "/FRIS---DCRUZE/",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
