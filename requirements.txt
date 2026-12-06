@@ -1,0 +1,19 @@
+# FRIS backend runtime dependencies
+# Install with:  python -m pip install -r requirements.txt
+# Versions are minimums; pip resolves the newest compatible release for Python 3.14.
+
+fastapi>=0.115.0            # REST API framework
+uvicorn>=0.32.0             # ASGI server
+pydantic>=2.9.0             # request/response validation
+email-validator>=2.2.0      # EmailStr validation
+pydantic-settings>=2.6.0    # typed configuration from .env
+# Pinned below 2.1: 2.1 imports its Cython collections module unconditionally, which
+# some Windows Application Control policies block. 2.0.x falls back to pure Python.
+SQLAlchemy>=2.0.36,<2.1     # ORM (SQLite now, PostgreSQL-ready)
+alembic>=1.14.0             # schema migrations
+python-multipart>=0.0.12    # form bodies for OAuth2 password login (Phase 2)
+bcrypt>=4.2.0               # password hashing (Phase 2)
+PyJWT>=2.9.0                # signed session tokens (Phase 2)
+httpx>=0.27.0               # outbound HTTP: NVD API client, report helpers
+web3>=8.0.0                 # blockchain audit: sign and send anchor transactions (Phase 9)
+fpdf2>=2.8.0                # PDF reports rendered from stored rows (Phase 10)
